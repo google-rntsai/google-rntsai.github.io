@@ -1,0 +1,15 @@
+body {
+  background-image: url(../img/01.png);
+}
+h1 {
+  font-weight: bold;
+  font-size: 50px;
+}
+.green {
+  background-color: greenyellow;
+}
+h2 {
+  display: inline-block;
+  margin: 50px 0 50px 100px;
+  font-weight: bold;
+}

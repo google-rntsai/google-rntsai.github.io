@@ -1,0 +1,18 @@
+/* 貓咪彩蛋專屬場景 */
+body { --scene: url("../img/貓背景.png"); --white-hair: #d2cfc7; }
+.game-layout { position: relative; overflow: visible; }
+.pet-hand[hidden], .pet-win[hidden] { display: none; }
+.pet-hand { position: absolute; z-index: 6; top: 2%; right: -26%; width: 45%; height: 38vh; object-fit: contain; object-position: left center; opacity: 0; pointer-events: none; }
+.game-layout.is-petting .pet-hand { animation: pet-hand-enter .42s ease-out both, pet-hand-caress .48s ease-in-out .42s infinite alternate; }
+.game-layout.is-retracting .pet-hand { animation: pet-hand-retract .35s ease-in forwards; }
+.pet-win { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 24px; background: rgba(15,10,7,.82); }
+.pet-win-content { display: grid; justify-items: center; gap: 16px; width: min(100%, 480px); padding: 36px 24px; border: 4px double var(--gold); background: #38271d; text-align: center; }
+.pet-win-content h2 { margin: 0; color: #f2d493; font-size: clamp(25px, 4vw, 38px); letter-spacing: 4px; }
+.pet-win-content p { margin: 0; }
+.pet-win-content .home-button { padding: 10px 22px; border: 1px solid var(--gold); color: var(--paper); text-decoration: none; }
+.pet-win-content .result-links .home-button { padding: 9px 6px; text-align: center; }
+.pet-win-content .home-button:hover { background: var(--wine); }
+.pet-win-content .result-links { margin-top: 0; }
+@keyframes pet-hand-enter { from { opacity: 0; transform: translateX(112%); } to { opacity: 1; transform: translateX(0); } }
+@keyframes pet-hand-caress { from { transform: translateX(-.8%) rotate(0); } to { transform: translateX(.8%) rotate(-.35deg); } }
+@keyframes pet-hand-retract { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(112%); } }

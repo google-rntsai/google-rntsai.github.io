@@ -1,0 +1,59 @@
+:root {
+  color-scheme: light;
+  --paper: #f3e9d2;
+  --ink: #302419;
+  --wine: #692f32;
+  --gold: #ad8747;
+}
+
+* { box-sizing: border-box; }
+html { min-height: 100%; scroll-behavior: smooth; scroll-padding-block: 20px; background: #33251c; }
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 26px;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  color: var(--paper);
+  font-family: "Palatino Linotype", "Book Antiqua", "Noto Serif TC", Georgia, serif;
+  background: linear-gradient(rgba(33, 22, 15, .4), rgba(33, 22, 15, .68)), url("../img/Background.png") center / cover fixed;
+}
+.gallery-page { width: min(1120px, 100%); margin: 0 auto; padding: 24px clamp(16px, 4vw, 48px) 40px; border: 3px double var(--gold); background: rgba(37, 25, 18, .88); box-shadow: 0 15px 50px rgba(0, 0, 0, .45); }
+.gallery-header { position: relative; padding: 10px 0 22px; border-bottom: 1px solid rgba(173, 135, 71, .7); text-align: center; }
+.gallery-header h1 { margin: 0 0 8px; font-size: clamp(30px, 5vw, 48px); letter-spacing: .18em; }
+.gallery-subtitle-row { position: relative; display: block; text-align: center; }
+.gallery-header p { margin: 0; color: #ddc492; letter-spacing: .12em; }
+.gallery-credits { position: absolute; right: 0; bottom: 0; color: #ead7ae; font-size: 14px; letter-spacing: .08em; text-align: right; white-space: nowrap; }
+.back-link { display: inline-flex; align-items: center; justify-content: center; padding: 8px 13px; border: 1px solid var(--gold); color: var(--paper); text-decoration: none; background: rgba(48, 36, 25, .8); }
+.back-link:hover { background: var(--wine); }
+.gallery-header .back-link { position: absolute; top: 14px; left: 0; }
+.gallery-section { padding-top: 24px; }
+.gallery-section h2 { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid rgba(173, 135, 71, .55); color: #f2d493; font-size: 22px; letter-spacing: .16em; }
+.image-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+.image-grid figure { display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: space-between; gap: 8px; min-height: 190px; margin: 0; padding: 12px; border: 1px solid rgba(173, 135, 71, .65); background: rgba(243, 233, 210, .08); }
+.image-grid img { display: block; width: 100%; height: 155px; object-fit: contain; }
+.image-grid figcaption { color: #ead7ae; text-align: center; letter-spacing: .08em; }
+.image-grid--wide { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.image-grid--wide figure { min-height: 180px; }
+.image-grid--wide img { height: 145px; object-fit: cover; }
+.image-grid--controls figure { min-height: 155px; }
+.image-grid--controls img { height: 115px; }
+.gallery-footer { display: flex; justify-content: center; margin-top: 30px; }
+@media (max-width: 600px) {
+  body { padding: 10px; }
+  .gallery-page { padding: 18px 12px 28px; }
+  .gallery-header { padding: 56px 0 16px; }
+  .gallery-header .back-link { top: 0; }
+  .gallery-subtitle-row { display: flex; flex-direction: column; gap: 6px; }
+  .gallery-header p { font-size: 13px; }
+  .gallery-credits { position: static; align-self: flex-end; font-size: 12px; }
+  .gallery-section h2 { font-size: 18px; }
+  .image-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .image-grid figure { min-height: 160px; padding: 8px; }
+  .image-grid img { height: 125px; }
+  .image-grid--wide img { height: 110px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
